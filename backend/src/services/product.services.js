@@ -5,7 +5,7 @@ const findAll = async () => {
   if (!data) {
     return {
       status: 'NOT_FOUND',
-      data: { message: 'Product not found' },
+      data: { message: 'Products not found' },
     };
   }
   return {

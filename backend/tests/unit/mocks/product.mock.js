@@ -28,12 +28,9 @@ const mockProducts = [
     data: mockProduct1,
   };
   
-  const notFoundErrorMessage = { message: 'Product not found' };
-  
   module.exports = {
     mockProducts,
     mockProduct1,
-    notFoundErrorMessage,
     mockProductServiceResponse,
     mockProductsServiceResponse,
   };  
