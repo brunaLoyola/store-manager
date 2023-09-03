@@ -1,0 +1,34 @@
+const { productModel } = require('../models');
+
+const findAll = async () => {
+  const data = await productModel.getAllProducts();
+  if (!data) {
+    return {
+      status: 'NOT_FOUND',
+      data: { message: 'Product not found' },
+    };
+  }
+  return {
+    status: 'SUCCESSFUL',
+    data,
+  };
+};
+
+const findByID = async (productID) => {
+  const data = await productModel.getProductByID(productID);
+  if (!data || data.length === 0) {
+    return {
+      status: 'NOT_FOUND',
+      data: { message: 'Product not found' },
+    };
+  }
+  return {
+    status: 'SUCCESSFUL',
+    data,
+  };
+};
+
+module.exports = {
+  findAll,
+  findByID,
+};
