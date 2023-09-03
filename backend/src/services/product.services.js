@@ -28,7 +28,14 @@ const findByID = async (productID) => {
   };
 };
 
+const addProduct = async (product) => {
+  const { name } = product;
+  const id = await productModel.insertProduct(name);
+  return { status: 'CREATED', data: { id, name } };
+};
+
 module.exports = {
   findAll,
   findByID,
+  addProduct,
 };

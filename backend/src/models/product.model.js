@@ -15,7 +15,17 @@ const getProductByID = async (productId) => {
   return product;
 };
 
+const insertProduct = async (productName) => {
+  const [{ insertId }] = await databaseConnection.execute(
+    'INSERT INTO products (name) VALUE (?)',
+    [productName],
+  );
+
+  return insertId;
+};
+
 module.exports = {
   getAllProducts,
   getProductByID,
+  insertProduct,
 };

@@ -27,10 +27,22 @@ const mockProducts = [
     status: 'SUCCESSFUL',
     data: mockProduct1,
   };
-  
+
+  const productToBeAdd = { name: 'ProductX' };
+
+  const product = { id: 4, name: 'ProductX' };
+
+  const successResponse = {
+  status: 'CREATED',
+  data: product,
+};
+
   module.exports = {
     mockProducts,
     mockProduct1,
     mockProductServiceResponse,
     mockProductsServiceResponse,
+    productToBeAdd,
+    product,
+    successResponse,
   };  

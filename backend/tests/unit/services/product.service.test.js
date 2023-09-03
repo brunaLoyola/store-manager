@@ -2,7 +2,7 @@ const { expect } = require('chai');
 const sinon = require('sinon');
 const { productModel } = require('../../../src/models');
 const { productService } = require('../../../src/services');
-const { mockProducts, mockProduct1 } = require('../mocks/product.mock');
+const { mockProducts, mockProduct1, productToBeAdd, product } = require('../mocks/product.mock');
 
 describe('Testa o products service:', function () {
   it('Deve retornar o resultado esperado ao fazer uma requisição para o endpoint GET /products', async function () {
@@ -34,6 +34,16 @@ describe('Testa o products service:', function () {
     expect(response.status).to.be.equal('NOT_FOUND');
     expect(response.data).to.be.deep.equal({ message: 'Product not found' });
   });
+
+  it('Deve retornar o resultado esperado ao fazer uma requisição POST válida para o endpoint /products', async function () {
+    sinon.stub(productModel, 'insertProduct').resolves(4);
+
+    const responseProduct = await productService.addProduct(productToBeAdd);
+                                                                                        
+    expect(responseProduct.status).to.equal('CREATED');
+
+    expect(responseProduct.data).to.deep.equal(product);
+});
 
   afterEach(function () {
     sinon.restore();

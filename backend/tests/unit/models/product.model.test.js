@@ -2,7 +2,7 @@ const { expect } = require('chai');
 const sinon = require('sinon');
 const connection = require('../../../src/models/connection');
 const { productModel } = require('../../../src/models');
-const { mockProducts, mockProduct1 } = require('../mocks/product.mock');
+const { mockProducts, mockProduct1, productToBeAdd } = require('../mocks/product.mock');
 
 describe('Testa o products model:', function () {
   it('Deve retornar o resultado esperado ao fazer uma requisição para o endpoint GET /products', async function () {
@@ -20,6 +20,14 @@ describe('Testa o products model:', function () {
     expect(product).to.be.an('object');
     expect(product).to.deep.equal(mockProduct1);
   });
+  it('Deve retornar o ID do produto adicionado ao fazer uma requisição POST válida para o endpoint /products', async function () {
+    sinon.stub(connection, 'execute').resolves([{ insertId: 4 }]);
+
+    const addProductId = await productModel.insertProduct(productToBeAdd.name);
+
+    expect(addProductId).to.be.equal(4);
+    expect(addProductId).to.be.a('number');
+});
 
   afterEach(function () {
     sinon.restore();

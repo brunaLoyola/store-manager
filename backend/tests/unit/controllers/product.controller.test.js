@@ -7,6 +7,8 @@ const {
   mockProduct1,
   mockProductsServiceResponse,
   mockProductServiceResponse,
+  successResponse, 
+  product,
 } = require('../mocks/product.mock');
 const { productController } = require('../../../src/controllers');
 
@@ -34,4 +36,15 @@ describe('Testa o products controller:', function () {
     expect(res.status).to.have.been.calledWith(200);
     expect(res.json).to.have.been.calledWith(mockProduct1);
   });
+  it('Deve retornar o resultado esperado ao fazer uma requisição POST válida para o endpoint /products', async function () {
+    sinon.stub(productService, 'addProduct').resolves(successResponse);
+    const req = {
+      body: { name: 'ProductX' },
+    };
+    const res = { status: sinon.stub().returnsThis(), json: sinon.stub() };
+    await productController.createProduct(req, res);
+
+    expect(res.status).to.have.been.calledWith(201);
+    expect(res.json).to.have.been.calledWith(product);
+});
 });
