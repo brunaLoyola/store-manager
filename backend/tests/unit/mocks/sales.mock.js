@@ -1,18 +1,18 @@
 const salesData = [
     {
-      saleId: 1,
+      id: 1,
       date: '2021-09-09T04:54:29.000Z',
       productId: 1,
       quantity: 2,
     },
     {
-      saleId: 1,
+      id: 1,
       date: '2021-09-09T04:54:54.000Z',
       productId: 2,
       quantity: 3,
     },
     {
-      saleId: 2,
+      id: 2,
       date: '2021-09-09T04:54:31.000Z',
       productId: 2,
       quantity: 4,
@@ -49,7 +49,7 @@ const salesData = [
   ];
   
   const addSale = {
-    saleId: 3,
+    id: 3,
     itemsSold: newProducts,
   };
   

@@ -40,8 +40,8 @@ const existingId = async (products) => {
   const addSale = async (products) => {
     const verifyProducts = await existingId(products);
     if (!verifyProducts) return { status: 'NOT_FOUND', data: { message: 'Product not found' } };
-    const saleId = await salesModel.createSaleWithProducts(products);
-    const data = { saleId, itemsSold: products };
+    const id = await salesModel.createSaleWithProducts(products);
+    const data = { id, itemsSold: products };
     return { status: 'CREATED', data };
   };
 
