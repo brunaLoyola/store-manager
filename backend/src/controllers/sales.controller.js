@@ -18,8 +18,16 @@ const createSale = async (req, res) => {
     return res.status(mapHTTPStatus(status)).json(data);
   };
 
+  const removeSale = async (req, res) => {
+    const { id } = req.params;
+    const { status, data, product } = await salesService.removeSale(id);
+  
+    if (product) return res.status(status).json();
+    return res.status(mapHTTPStatus(status)).json(data);
+  };
 module.exports = {
   getAllSales,
   getSaleByID,
   createSale,
+  removeSale,
 };

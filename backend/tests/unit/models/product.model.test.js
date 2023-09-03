@@ -28,6 +28,14 @@ describe('Testa o products model:', function () {
     expect(addProductId).to.be.equal(4);
     expect(addProductId).to.be.a('number');
 });
+it('Deve retornar os dados do produto excluído ao fazer uma requisição válida para o endpoint DELETE /products/:id', async function () {
+  const productToDelete = { id: 1, name: 'Product 1' };
+  sinon.stub(connection, 'execute').resolves([{ productToDelete }]);
+
+  const deletedProduct = await productModel.removeProduct(1);
+  
+  expect(deletedProduct).to.deep.equal(productToDelete);
+});
 
   afterEach(function () {
     sinon.restore();

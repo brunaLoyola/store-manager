@@ -44,6 +44,14 @@ describe('Testa o products service:', function () {
 
     expect(responseProduct.data).to.deep.equal(product);
 });
+it('Deve retornar uma resposta indicando que o produto foi excluído com sucesso ao fazer uma requisição válida para o endpoint DELETE /products/:id', async function () {
+  sinon.stub(productModel, 'getProductByID').resolves({ id: 1, name: 'Product 1' });
+  sinon.stub(productModel, 'removeProduct').resolves();
+
+  const response = await productService.removeProduct(1);
+
+  expect(response).to.deep.equal({ status: 204, product: true });
+});
 
   afterEach(function () {
     sinon.restore();

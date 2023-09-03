@@ -37,6 +37,17 @@ const mockProducts = [
   data: product,
 };
 
+const removeSucessMock = {
+  status: 204,
+  product: true,
+};
+
+const removeFailedMock = {
+  status: 'NOT_FOUND',
+  data: { message: 'Product not found' },
+  product: false,
+};
+
   module.exports = {
     mockProducts,
     mockProduct1,
@@ -45,4 +56,6 @@ const mockProducts = [
     productToBeAdd,
     product,
     successResponse,
+    removeFailedMock,
+    removeSucessMock,
   };  

@@ -25,8 +25,22 @@ const insertProduct = async (productName) => {
   return insertId;
 };
 
+const updateProduct = async (id, name) => {
+  const [{ productToUpdate }] = await databaseConnection
+    .execute('UPDATE products SET name = ? WHERE id = ?', [name, id]);
+  return productToUpdate;
+};
+
+const removeProduct = async (id) => {
+  const [{ productToDelete }] = await databaseConnection
+    .execute('DELETE FROM products WHERE id = ?', [id]);
+  return productToDelete;
+};
+
 module.exports = {
   getAllProducts,
   getProductByID,
   insertProduct,
+  updateProduct,
+  removeProduct,
 };

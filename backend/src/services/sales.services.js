@@ -45,9 +45,16 @@ const existingId = async (products) => {
     return { status: 'CREATED', data };
   };
 
+  const removeSale = async (id) => {
+    const data = await salesModel.removeSale(id);
+    if (data) return { status: 204, product: true };
+    return { status: 'NOT_FOUND', data: { message: 'Sale not found' }, product: false }; 
+  };
+
 module.exports = { 
   findAllSales,
   findSaleByID,
   existingId,
   addSale,
+  removeSale,
 };

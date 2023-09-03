@@ -40,9 +40,16 @@ const createSaleEntry = async () => {
     await Promise.all(saleProducts);
     return saleId;
   };
+
+  const removeSale = async (saleId) => {
+    const [{ affectedRows }] = await databaseConnection
+      .execute('DELETE FROM sales WHERE id = ?', [saleId]);
+    return affectedRows;
+  };
   
 module.exports = {
   findAll,
   findByID,
   createSaleWithProducts,
+  removeSale,
 };

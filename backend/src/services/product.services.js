@@ -34,8 +34,28 @@ const addProduct = async (product) => {
   return { status: 'CREATED', data: { id, name } };
 };
 
+const updateProduct = async (id, element) => {
+  const { name } = element;
+  const product = await productModel.getProductByID(id);
+  if (!product) return { status: 'NOT_FOUND', data: { message: 'Product not found' } };
+  
+  await productModel.updateProduct(id, name);
+  return { status: 'SUCCESSFUL', data: { id: Number(id), name } };
+};
+const removeProduct = async (id) => {
+  const product = await productModel.getProductByID(id);
+  if (!product) {
+  return { status: 'NOT_FOUND', data: { message: 'Product not found' }, product: false }; 
+  }
+
+  await productModel.removeProduct(id);
+  return { status: 204, product: true };
+};
+
 module.exports = {
   findAll,
   findByID,
   addProduct,
+  updateProduct,
+  removeProduct,
 };
