@@ -52,10 +52,17 @@ const removeProduct = async (id) => {
   return { status: 204, product: true };
 };
 
+const searchProduct = async (name) => {
+  const data = await productModel.searchProduct(name);
+
+  return { status: 'SUCCESSFUL', data };
+};
+
 module.exports = {
   findAll,
   findByID,
   addProduct,
   updateProduct,
   removeProduct,
+  searchProduct,
 };

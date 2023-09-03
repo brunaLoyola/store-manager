@@ -3,6 +3,7 @@ const { productController } = require('../controllers');
 const { validateProduct } = require('../middlewares/validateProduct');
 
 route.get('/', productController.listAllProducts);
+route.get('/search', productController.searchProduct);
 route.get('/:id', productController.getProductById);
 route.post('/', validateProduct, productController.createProduct);
 route.put('/:id', validateProduct, productController.updateProduct); 

@@ -34,11 +34,18 @@ const createProduct = async (req, res) => {
     if (product) return res.status(status).json();
     if (!product) return res.status(mapHTTPStatus(status)).json(data);
   };
+
+  const searchProduct = async (req, res) => {
+    const { q } = req.query;
+    const { status, data } = await productService.searchProduct(q);
   
+    return res.status(mapHTTPStatus(status)).json(data);
+  };
 module.exports = {
   listAllProducts,
   getProductById,
   createProduct,
   updateProduct,
   removeProduct,
+  searchProduct,
 };

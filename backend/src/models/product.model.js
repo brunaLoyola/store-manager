@@ -37,10 +37,18 @@ const removeProduct = async (id) => {
   return productToDelete;
 };
 
+const searchProduct = async (name) => {
+  const [product] = await databaseConnection.execute(`
+  SELECT * FROM products WHERE name LIKE ?`, [`%${name}%`]);
+
+  return product;
+};
+
 module.exports = {
   getAllProducts,
   getProductByID,
   insertProduct,
   updateProduct,
   removeProduct,
+  searchProduct,
 };
