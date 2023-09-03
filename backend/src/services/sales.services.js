@@ -1,4 +1,5 @@
 const { salesModel } = require('../models');
+const { productModel } = require('../models');
 
 const findAllSales = async () => {
   const data = await salesModel.findAll();
@@ -28,7 +29,25 @@ const findSaleByID = async (saleID) => {
   };
 };
 
+const existingId = async (products) => {
+    const data = await Promise.all(products.map(async ({ productId }) => {
+      const productExists = await productModel.getProductByID(productId);
+      return Boolean(productExists);
+    }));
+    return data.every((check) => check);
+  };
+  
+  const addSale = async (products) => {
+    const verifyProducts = await existingId(products);
+    if (!verifyProducts) return { status: 'NOT_FOUND', data: { message: 'Product not found' } };
+    const saleId = await salesModel.createSaleWithProducts(products);
+    const data = { saleId, itemsSold: products };
+    return { status: 'CREATED', data };
+  };
+
 module.exports = { 
   findAllSales,
   findSaleByID,
+  existingId,
+  addSale,
 };

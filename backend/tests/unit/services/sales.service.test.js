@@ -1,8 +1,9 @@
 const { expect } = require('chai');
 const sinon = require('sinon');
-const { salesModel } = require('../../../src/models');
+const { salesModel, productModel } = require('../../../src/models');
 const { salesService } = require('../../../src/services');
-const { salesMock, sale1Mock } = require('../mocks/sales.mock');
+const { salesMock, sale1Mock, addSale, newProducts } = require('../mocks/sales.mock');
+const { mockProducts } = require('../mocks/product.mock');
 
 describe('Testa o sales service:', function () {
   afterEach(function () {
@@ -39,5 +40,19 @@ describe('Testa o sales service:', function () {
 
     expect(response.status).to.equal('NOT_FOUND');
     expect(response.data).to.deep.equal({ message: 'Sale not found' });
+  });
+  it('Deve adicionar uma venda com sucesso ao fazer uma requisição para o endpoint POST /sales', async function () {
+    sinon.stub(salesService, 'existingId').resolves(true);
+    sinon.stub(productModel, 'getProductByID')
+      .onFirstCall()
+        .resolves(mockProducts[0])
+      .onSecondCall()
+        .resolves(mockProducts[1]);
+  
+    sinon.stub(salesModel, 'createSaleWithProducts').resolves(3);
+    const sales = await salesService.addSale(newProducts);
+  
+    expect(sales.status).to.equal('CREATED');
+    expect(sales.data).to.deep.equal(addSale);
   });
 });

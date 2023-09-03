@@ -2,7 +2,7 @@ const { expect } = require('chai');
 const sinon = require('sinon');
 const connection = require('../../../src/models/connection');
 const { salesModel } = require('../../../src/models');
-const { salesData, sale1Data } = require('../mocks/sales.mock');
+const { salesData, sale1Data, newProducts } = require('../mocks/sales.mock');
 
 describe('Testa o sales model:', function () {
   afterEach(function () {
@@ -23,5 +23,13 @@ describe('Testa o sales model:', function () {
 
     expect(sale).to.be.an('array');
     expect(sale).to.deep.equal(sale1Data);
+  });
+
+  it('Deve retornar o resultado esperado ao fazer uma requisição POST para o endpoint /sales', async function () {
+    sinon.stub(connection, 'execute').resolves([{ insertId: 3 }]);
+    const saleId = await salesModel.createSaleWithProducts(newProducts);
+    
+    expect(saleId).to.equal(3);
+    expect(saleId).to.be.a('number');
   });
 });

@@ -1,7 +1,9 @@
 const route = require('express').Router();
 const { salesController } = require('../controllers');
+const { validateProductIDs, validateProductQuantities } = require('../middlewares/validateSale');
 
 route.get('/', salesController.getAllSales);
 route.get('/:id', salesController.getSaleByID);
+route.post('/', validateProductIDs, validateProductQuantities, salesController.createSale);
 
 module.exports = route;

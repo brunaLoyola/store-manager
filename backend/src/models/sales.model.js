@@ -22,7 +22,27 @@ const findByID = async (saleId) => {
   return sale;
 };
 
+const createSaleEntry = async () => {
+    const [{ insertId }] = await databaseConnection.execute(
+      'INSERT INTO sales () VALUES ()',
+    );
+  
+    return insertId;
+  };
+  
+  const createSaleWithProducts = async (products) => {
+    const saleId = await createSaleEntry();
+    const saleProducts = products.map(({ productId, quantity }) =>
+      databaseConnection.execute(
+        'INSERT INTO sales_products (sale_id, product_id, quantity) VALUES (?, ?, ?)',
+        [saleId, productId, quantity],
+      ));
+    await Promise.all(saleProducts);
+    return saleId;
+  };
+  
 module.exports = {
   findAll,
   findByID,
+  createSaleWithProducts,
 };

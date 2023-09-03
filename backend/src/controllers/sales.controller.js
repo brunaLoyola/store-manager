@@ -12,7 +12,14 @@ const getSaleByID = async (req, res) => {
   return res.status(mapHTTPStatus(status)).json(data);
 };
 
+const createSale = async (req, res) => {
+    const products = req.body;
+    const { status, data } = await salesService.addSale(products);
+    return res.status(mapHTTPStatus(status)).json(data);
+  };
+
 module.exports = {
   getAllSales,
   getSaleByID,
+  createSale,
 };

@@ -36,10 +36,34 @@ const salesData = [
     status: 'SUCCESSFUL',
     data: sale1Data,
   };
+
+  const newProducts = [
+    {
+      productId: 1,
+      quantity: 1,
+    },
+    {
+      productId: 2,
+      quantity: 5,
+    },
+  ];
+  
+  const addSale = {
+    saleId: 3,
+    itemsSold: newProducts,
+  };
+  
+  const addSaleResponse = {
+    status: 'CREATED',
+    data: addSale,
+  };
   
   module.exports = {
     salesData,
     sale1Data,
     salesDataService,
     saleDataService,
+    newProducts,
+    addSale,
+    addSaleResponse,
   };  
